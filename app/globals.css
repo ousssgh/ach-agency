@@ -17,14 +17,6 @@
 }
 
 @layer base {
-  :root {
-    --color-primary: #7B1D24;
-    --color-primary-dk: #5A1219;
-    --color-cream: #F5EDE0;
-    --color-cream-dk: #EBE0D0;
-    --color-charcoal: #1C1C1C;
-  }
-
   html {
     scroll-behavior: smooth;
   }
