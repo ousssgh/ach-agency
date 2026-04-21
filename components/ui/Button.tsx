@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 
 type Variant = 'primary' | 'outline' | 'outline-light'
 
@@ -6,7 +7,7 @@ interface ButtonProps {
   href?: string
   onClick?: () => void
   variant?: Variant
-  children: React.ReactNode
+  children: ReactNode
   className?: string
 }
 
