@@ -37,7 +37,7 @@ export default function WhyACHSection() {
               key={reason.label}
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: i * 0.12 }}
             >
               <p className="font-body text-xs tracking-widest uppercase font-semibold text-primary mb-2">
