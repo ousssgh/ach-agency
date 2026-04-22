@@ -25,13 +25,13 @@ export default function Navbar() {
       </Link>
 
       {/* Links — right (desktop) */}
-      <ul className="hidden md:flex gap-10 text-xs font-body font-semibold tracking-widest">
+      <ul className="hidden md:flex gap-10 text-base font-poppins font-semibold">
         {links.map(({ href, label }) => (
           <li key={href}>
             <Link
               href={href}
-              className={`transition-colors hover:text-primary ${
-                pathname === href ? 'text-primary' : 'text-charcoal'
+              className={`transition-colors hover:text-primary-dark ${
+                pathname === href ? 'text-primary border-b border-primary pb-0.5' : 'text-primary'
               }`}
             >
               {label}

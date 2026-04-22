@@ -1,17 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Raleway:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #7B1D24;
-  --color-primary-dark: #5A1219;
-  --color-cream: #F5EDE0;
-  --color-cream-dark: #EBE0D0;
+  --color-primary: #3E0C0D;
+  --color-primary-dark: #2A0809;
+  --color-cream: #E8E5E0;
+  --color-cream-dark: #DDD9D2;
   --color-charcoal: #1C1C1C;
   --color-charcoal-light: #3A3A3A;
+  --color-section-dark: #2E2D2D;
 
-  --font-headline: "Playfair Display", serif;
-  --font-body: Raleway, sans-serif;
+  --font-italiana: "Italiana", serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-body: "Raleway", sans-serif;
 
   --tracking-widest: 0.25em;
 }

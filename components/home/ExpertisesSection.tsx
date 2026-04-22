@@ -26,7 +26,7 @@ export default function ExpertisesSection() {
     <section className="bg-cream py-20 px-6 md:px-16">
       <div className="max-w-6xl mx-auto">
         <AnimatedHeading className="mb-10">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold uppercase tracking-wider text-charcoal">
+          <h2 className="font-poppins font-semibold uppercase tracking-wider text-primary" style={{ fontSize: '36px' }}>
             NOS EXPERTISES
           </h2>
         </AnimatedHeading>
