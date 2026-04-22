@@ -4,6 +4,7 @@ const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/a-propos', label: "L'Agence" },
   { href: '/services', label: 'Expertises' },
+  { href: '#', label: 'Journal' },
   { href: '/contact', label: 'Contact' },
   { href: '/contact', label: 'Démarrer un projet' },
 ]
@@ -13,21 +14,31 @@ const socialLinks = [
   { href: '#', label: 'LinkedIn' },
 ]
 
+const contactItems = ['Email', 'Téléphone', 'Adresse', 'Horaires']
+
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-white pt-16 pb-10 px-8 md:px-16">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div className="md:col-span-1">
-          <Link href="/">
-            <span className="font-headline text-lg font-bold tracking-widest">ACH AGENCY</span>
+
+        {/* Logo column */}
+        <div className="md:col-span-1 flex flex-col items-start">
+          <Link href="/" className="flex flex-col items-center mb-3">
+            <span
+              className="font-headline italic text-white leading-none"
+              style={{ fontSize: '72px', fontWeight: 400, lineHeight: 1 }}
+            >
+              a
+            </span>
+            <span className="font-headline text-sm font-bold tracking-widest text-white mt-1 uppercase">
+              ACH AGENCY
+            </span>
           </Link>
-          <p className="mt-2 text-xs text-white/50 font-body tracking-widest uppercase">
-            Votre 360° Marketing Partner
-          </p>
         </div>
 
+        {/* Navigation Rapide */}
         <div>
-          <p className="text-xs tracking-widest uppercase text-white/40 font-body mb-4">
+          <p className="font-body font-bold text-white text-sm mb-5">
             Navigation Rapide
           </p>
           <ul className="flex flex-col gap-2">
@@ -41,8 +52,9 @@ export default function Footer() {
           </ul>
         </div>
 
+        {/* Réseaux Sociaux */}
         <div>
-          <p className="text-xs tracking-widest uppercase text-white/40 font-body mb-4">
+          <p className="font-body font-bold text-white text-sm mb-5">
             Réseaux Sociaux
           </p>
           <ul className="flex flex-col gap-2">
@@ -56,15 +68,14 @@ export default function Footer() {
           </ul>
         </div>
 
+        {/* Contact */}
         <div>
-          <p className="text-xs tracking-widest uppercase text-white/40 font-body mb-4">Contact</p>
+          <p className="font-body font-bold text-white text-sm mb-5">Contact</p>
           <ul className="flex flex-col gap-2 text-sm text-white/70 font-body">
-            <li>Email</li>
-            <li>Téléphone</li>
-            <li>Adresse</li>
-            <li>Horaires</li>
+            {contactItems.map(item => <li key={item}>{item}</li>)}
           </ul>
         </div>
+
       </div>
 
       <div className="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-center text-xs text-white/30 font-body tracking-wider">
