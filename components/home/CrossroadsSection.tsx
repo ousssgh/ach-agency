@@ -1,6 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
 const pillars = [
@@ -22,6 +24,23 @@ const pillars = [
 ]
 
 export default function CrossroadsSection() {
+  const pillarsRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(Array.from(pillarsRef.current!.children), {
+      opacity: 0,
+      y: 20,
+      duration: 0.55,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: pillarsRef.current,
+        start: 'top 90%',
+        toggleActions: 'play none none none',
+      },
+    })
+  }, { scope: pillarsRef })
+
   return (
     <section className="flex min-h-[80vh]">
       {/* Left: editorial photo — 1/3 viewport width */}
@@ -43,15 +62,9 @@ export default function CrossroadsSection() {
             <div className="w-12 h-px bg-white/40 mt-6" />
           </AnimatedHeading>
 
-          <div className="flex flex-col gap-8">
-            {pillars.map((pillar, i) => (
-              <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.55, delay: i * 0.12 }}
-              >
+          <div ref={pillarsRef} className="flex flex-col gap-8">
+            {pillars.map((pillar) => (
+              <div key={pillar.title}>
                 <p className="mb-2">
                   <span className="font-poppins font-semibold text-lg">{pillar.title} </span>
                   <span className="font-italiana text-2xl" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
@@ -59,7 +72,7 @@ export default function CrossroadsSection() {
                 <p className="font-body text-sm text-white/70 leading-relaxed">
                   {pillar.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

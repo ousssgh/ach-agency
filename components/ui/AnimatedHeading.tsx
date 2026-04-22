@@ -1,7 +1,9 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 
 interface AnimatedHeadingProps {
   children: ReactNode
@@ -10,15 +12,22 @@ interface AnimatedHeadingProps {
 }
 
 export default function AnimatedHeading({ children, className = '', delay = 0 }: AnimatedHeadingProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
+  const ref = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(ref.current, {
+      opacity: 0,
+      y: 32,
+      duration: 0.7,
+      delay,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: ref.current,
+        start: 'top 95%',
+        toggleActions: 'play none none none',
+      },
+    })
+  }, { scope: ref, dependencies: [delay] })
+
+  return <div ref={ref} className={className}>{children}</div>
 }
