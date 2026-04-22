@@ -21,7 +21,7 @@ const reasons = [
 
 export default function WhyACHSection() {
   return (
-    <section className="bg-cream-dark py-24 px-6 md:px-16">
+    <section className="bg-cream py-24 px-6 md:px-16">
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
         <AnimatedHeading>
           <p className="font-headline italic text-primary text-lg mb-2">Pourquoi choisir</p>
