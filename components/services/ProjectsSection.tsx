@@ -10,7 +10,7 @@ export default function ProjectsSection() {
     <section className="bg-charcoal py-24 px-6 md:px-16">
       <div className="max-w-5xl mx-auto">
         <AnimatedHeading className="mb-12">
-          <h2 className="font-headline text-4xl md:text-6xl font-black text-white uppercase tracking-tight">
+          <h2 className="font-headline text-5xl md:text-7xl font-bold italic text-white">
             Nos Projets
           </h2>
         </AnimatedHeading>

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 export default function ServicesHero() {
   return (
-    <section className="relative min-h-[60vh] flex items-end pb-16 overflow-hidden bg-charcoal">
+    <section className="relative min-h-[85vh] flex items-end pb-16 overflow-hidden bg-charcoal">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-25"
         style={{ backgroundImage: 'url(/images/services-hero.jpg)' }}
