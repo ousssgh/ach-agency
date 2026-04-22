@@ -40,7 +40,7 @@ export default function StrategySection() {
               key={service.title}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <h3 className="font-body text-sm font-semibold text-charcoal mb-2 tracking-wide">{service.title}</h3>

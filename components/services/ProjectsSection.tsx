@@ -21,7 +21,7 @@ export default function ProjectsSection() {
               key={id}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="aspect-square bg-charcoal-light overflow-hidden group cursor-pointer"
             >

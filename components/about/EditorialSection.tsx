@@ -11,7 +11,7 @@ export default function EditorialSection() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.7 }}
           className="aspect-[3/4] bg-charcoal-light overflow-hidden"
         >

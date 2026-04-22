@@ -35,7 +35,7 @@ export default function ExpertisesSection() {
               key={item.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: i * 0.12 }}
               className="group"
             >
