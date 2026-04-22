@@ -9,17 +9,17 @@ const expertises = [
   {
     title: 'Stratégie & Conseil',
     description: 'Une vision claire et différenciante pour guider votre marque vers une croissance durable et cohérente.',
-    img: '/images/expertise-strategie.jpg',
+    img: '/images/expertise-strategie.png',
   },
   {
     title: 'Branding & Identité Visuelle',
     description: "Des identités fortes et intemporelles qui traduisent l'essence de votre marque avec élégance.",
-    img: '/images/expertise-branding.jpg',
+    img: '/images/expertise-branding.png',
   },
   {
     title: 'Digital Marketing',
     description: 'Des stratégies digitales pour accroître votre visibilité et convertir votre audience avec précision.',
-    img: '/images/expertise-digital.jpg',
+    img: '/images/expertise-digital.png',
   },
 ]
 
@@ -30,13 +30,12 @@ export default function ExpertisesSection() {
     gsap.from(Array.from(gridRef.current!.children), {
       opacity: 0,
       y: 30,
-      duration: 0.55,
-      stagger: 0.12,
-      ease: 'power2.out',
+      ease: 'none',
       scrollTrigger: {
         trigger: gridRef.current,
-        start: 'top 90%',
-        toggleActions: 'play none none none',
+        start: 'top 70%',
+        end: 'top 30%',
+        scrub: 1,
       },
     })
   }, { scope: gridRef })

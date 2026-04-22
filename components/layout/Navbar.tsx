@@ -16,22 +16,21 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-cream/95 backdrop-blur-sm border-b border-cream-dark">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-4 bg-cream/95 backdrop-blur-sm border-b border-cream-dark">
       {/* Logo mark — left */}
-      <Link href="/" className="flex flex-col items-start leading-none">
-        <span className="font-headline italic text-3xl text-primary leading-none" style={{ fontWeight: 400 }}>
-          a
-        </span>
+      <Link href="/" className="flex items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="ACH Agency" width={42} height={31} />
       </Link>
 
       {/* Links — right (desktop) */}
-      <ul className="hidden md:flex gap-10 text-base font-poppins font-semibold">
+      <ul className="hidden md:flex gap-8 text-sm font-poppins font-semibold">
         {links.map(({ href, label }) => (
           <li key={href}>
             <Link
               href={href}
               className={`transition-colors hover:text-primary-dark ${
-                pathname === href ? 'text-primary border-b border-primary pb-0.5' : 'text-primary'
+                pathname === href ? 'text-primary' : 'text-primary/60'
               }`}
             >
               {label}

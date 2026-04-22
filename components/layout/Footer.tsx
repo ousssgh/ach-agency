@@ -23,16 +23,9 @@ export default function Footer() {
 
         {/* Logo column */}
         <div className="md:col-span-1 flex flex-col items-start">
-          <Link href="/" className="flex flex-col items-center mb-3">
-            <span
-              className="font-headline italic text-white leading-none"
-              style={{ fontSize: '72px', fontWeight: 400, lineHeight: 1 }}
-            >
-              a
-            </span>
-            <span className="font-headline text-sm font-bold tracking-widest text-white mt-1 uppercase">
-              ACH AGENCY
-            </span>
+          <Link href="/" className="flex items-center mb-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/footer-logo.svg" alt="ACH Agency" style={{ width: '200px', height: 'auto' }} />
           </Link>
         </div>
 

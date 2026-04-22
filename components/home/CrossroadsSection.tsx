@@ -30,13 +30,13 @@ export default function CrossroadsSection() {
     gsap.from(Array.from(pillarsRef.current!.children), {
       opacity: 0,
       y: 20,
-      duration: 0.55,
-      stagger: 0.12,
-      ease: 'power2.out',
+      stagger: 0.15,
+      ease: 'none',
       scrollTrigger: {
         trigger: pillarsRef.current,
-        start: 'top 90%',
-        toggleActions: 'play none none none',
+        start: 'top 85%',
+        end: 'top 20%',
+        scrub: 1,
       },
     })
   }, { scope: pillarsRef })
@@ -46,20 +46,20 @@ export default function CrossroadsSection() {
       {/* Left: editorial photo — 1/3 viewport width */}
       <div
         className="hidden md:block bg-cover bg-center bg-charcoal-light"
-        style={{ backgroundImage: 'url(/images/crossroads-editorial.jpg)', width: '33.333vw', flexShrink: 0 }}
+        style={{ backgroundImage: 'url(/images/crossroads-editorial.png)', width: '33.333vw', flexShrink: 0 }}
       />
 
       {/* Right: burgundy background — remaining 2/3 */}
-      <div className="w-full md:flex-1 bg-primary text-white flex items-center py-16 px-10 md:px-16">
-        <div className="max-w-lg w-full">
+      <div className="w-full md:flex-1 bg-primary text-white flex items-center py-16 px-8 md:pl-16">
+        <div className="max-w-2xl w-full">
           <AnimatedHeading className="mb-8">
             <p className="font-poppins text-xs tracking-widest text-white/50 uppercase mb-4">
               Notre Philosophie
             </p>
-            <h2 className="font-poppins font-semibold uppercase leading-tight" style={{ fontSize: '32px' }}>
+            <h2 className="font-poppins font-semibold uppercase leading-tight" style={{ fontSize: '36px' }}>
               AU CROISEMENT DE L&apos;ESTHÉTIQUE ET DE LA PERFORMANCE
             </h2>
-            <div className="w-12 h-px bg-white/40 mt-6" />
+            <div className="w-24 h-0.75 bg-white mt-2 rounded-sm" />
           </AnimatedHeading>
 
           <div ref={pillarsRef} className="flex flex-col gap-8">
@@ -67,7 +67,7 @@ export default function CrossroadsSection() {
               <div key={pillar.title}>
                 <p className="mb-2">
                   <span className="font-poppins font-semibold text-lg">{pillar.title} </span>
-                  <span className="font-italiana text-2xl" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
+                  <span className="font-italiana text-2xl italic" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
                 </p>
                 <p className="font-body text-sm text-white/70 leading-relaxed">
                   {pillar.description}

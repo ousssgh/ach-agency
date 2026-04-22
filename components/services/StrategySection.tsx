@@ -31,13 +31,13 @@ export default function StrategySection() {
     gsap.from(Array.from(gridRef.current!.children), {
       opacity: 0,
       y: 25,
-      duration: 0.5,
-      stagger: 0.1,
-      ease: 'power2.out',
+      stagger: 0.15,
+      ease: 'none',
       scrollTrigger: {
         trigger: gridRef.current,
-        start: 'top 90%',
-        toggleActions: 'play none none none',
+        start: 'top 85%',
+        end: 'top 20%',
+        scrub: 1,
       },
     })
   }, { scope: gridRef })

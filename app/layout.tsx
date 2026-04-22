@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <ScrollProgress />
         <Navbar />
-        <main className="pt-[72px]">
+        <main className="pt-[60px]">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />

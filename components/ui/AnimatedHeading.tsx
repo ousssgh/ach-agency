@@ -8,26 +8,24 @@ import { gsap } from '@/lib/gsap'
 interface AnimatedHeadingProps {
   children: ReactNode
   className?: string
-  delay?: number
 }
 
-export default function AnimatedHeading({ children, className = '', delay = 0 }: AnimatedHeadingProps) {
+export default function AnimatedHeading({ children, className = '' }: AnimatedHeadingProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
     gsap.from(ref.current, {
       opacity: 0,
       y: 32,
-      duration: 0.7,
-      delay,
-      ease: 'power2.out',
+      ease: 'none',
       scrollTrigger: {
         trigger: ref.current,
-        start: 'top 95%',
-        toggleActions: 'play none none none',
+        start: 'top 90%',
+        end: 'top 55%',
+        scrub: 1,
       },
     })
-  }, { scope: ref, dependencies: [delay] })
+  }, { scope: ref })
 
   return <div ref={ref} className={className}>{children}</div>
 }

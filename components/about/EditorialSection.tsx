@@ -13,12 +13,12 @@ export default function EditorialSection() {
     gsap.from(imageRef.current, {
       opacity: 0,
       scale: 0.95,
-      duration: 0.7,
-      ease: 'power2.out',
+      ease: 'none',
       scrollTrigger: {
         trigger: imageRef.current,
-        start: 'top 95%',
-        toggleActions: 'play none none none',
+        start: 'top 90%',
+        end: 'top 50%',
+        scrub: 1,
       },
     })
   }, { scope: imageRef })

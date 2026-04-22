@@ -19,12 +19,12 @@ export default function HeroSection() {
     gsap.from(sectionTwoRef.current, {
       opacity: 0,
       y: 30,
-      duration: 0.7,
-      ease: 'power2.out',
+      ease: 'none',
       scrollTrigger: {
         trigger: sectionTwoRef.current,
         start: 'top 95%',
-        toggleActions: 'play none none none',
+        end: 'top 60%',
+        scrub: 1,
       },
     })
   }, [])
@@ -35,7 +35,7 @@ export default function HeroSection() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: 'url(/images/hero-bg.jpg)' }}
+          style={{ backgroundImage: 'url(/images/hero-bg.png)' }}
         />
         <div className="absolute inset-0 bg-charcoal/40" />
 
@@ -43,15 +43,12 @@ export default function HeroSection() {
           ref={heroContentRef}
           className="relative z-10 flex flex-col items-center text-white text-center"
         >
-          <span
-            className="font-headline italic leading-none"
-            style={{ fontSize: '100px', fontWeight: 400, lineHeight: 1 }}
-          >
-            a
-          </span>
-          <span className="font-headline text-lg font-bold tracking-[0.3em] uppercase mt-2">
-            ACH AGENCY
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-overlay.svg"
+            alt="ACH Agency"
+            style={{ width: '320px', height: 'auto' }}
+          />
         </div>
       </section>
 
