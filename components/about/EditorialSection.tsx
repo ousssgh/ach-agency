@@ -1,25 +1,37 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 import Button from '@/components/ui/Button'
 
 export default function EditorialSection() {
+  const imageRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(imageRef.current, {
+      opacity: 0,
+      scale: 0.95,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: imageRef.current,
+        start: 'top 90%',
+        end: 'top 50%',
+        scrub: 1,
+      },
+    })
+  }, { scope: imageRef })
+
   return (
     <section className="bg-charcoal text-white py-24 px-6 md:px-16">
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.7 }}
-          className="aspect-[3/4] bg-charcoal-light overflow-hidden"
-        >
+        <div ref={imageRef} className="aspect-[3/4] bg-charcoal-light overflow-hidden">
           <div
             className="w-full h-full bg-cover bg-center"
             style={{ backgroundImage: 'url(/images/about-editorial.jpg)' }}
           />
-        </motion.div>
+        </div>
 
         <AnimatedHeading>
           <p className="text-xs tracking-widest text-white/30 uppercase font-body mb-6">Notre Identité</p>

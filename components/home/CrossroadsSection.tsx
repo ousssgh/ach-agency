@@ -1,6 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
 const pillars = [
@@ -22,44 +24,55 @@ const pillars = [
 ]
 
 export default function CrossroadsSection() {
+  const pillarsRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(Array.from(pillarsRef.current!.children), {
+      opacity: 0,
+      y: 20,
+      stagger: 0.15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: pillarsRef.current,
+        start: 'top 85%',
+        end: 'top 20%',
+        scrub: 1,
+      },
+    })
+  }, { scope: pillarsRef })
+
   return (
     <section className="flex min-h-[80vh]">
       {/* Left: editorial photo — 1/3 viewport width */}
       <div
         className="hidden md:block bg-cover bg-center bg-charcoal-light"
-        style={{ backgroundImage: 'url(/images/crossroads-editorial.jpg)', width: '33.333vw', flexShrink: 0 }}
+        style={{ backgroundImage: 'url(/images/crossroads-editorial.png)', width: '33.333vw', flexShrink: 0 }}
       />
 
       {/* Right: burgundy background — remaining 2/3 */}
-      <div className="w-full md:flex-1 bg-primary text-white flex items-center py-16 px-10 md:px-16">
-        <div className="max-w-lg w-full">
+      <div className="w-full md:flex-1 bg-primary text-white flex items-center py-16 px-8 md:pl-16">
+        <div className="max-w-2xl w-full">
           <AnimatedHeading className="mb-8">
             <p className="font-poppins text-xs tracking-widest text-white/50 uppercase mb-4">
               Notre Philosophie
             </p>
-            <h2 className="font-poppins font-semibold uppercase leading-tight" style={{ fontSize: '32px' }}>
+            <h2 className="font-poppins font-semibold uppercase leading-tight" style={{ fontSize: '36px' }}>
               AU CROISEMENT DE L&apos;ESTHÉTIQUE ET DE LA PERFORMANCE
             </h2>
-            <div className="w-12 h-px bg-white/40 mt-6" />
+            <div className="w-24 h-0.75 bg-white mt-2 rounded-sm" />
           </AnimatedHeading>
 
-          <div className="flex flex-col gap-8">
-            {pillars.map((pillar, i) => (
-              <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.55, delay: i * 0.12 }}
-              >
+          <div ref={pillarsRef} className="flex flex-col gap-8">
+            {pillars.map((pillar) => (
+              <div key={pillar.title}>
                 <p className="mb-2">
                   <span className="font-poppins font-semibold text-lg">{pillar.title} </span>
-                  <span className="font-italiana text-2xl" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
+                  <span className="font-italiana text-2xl italic" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
                 </p>
                 <p className="font-body text-sm text-white/70 leading-relaxed">
                   {pillar.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

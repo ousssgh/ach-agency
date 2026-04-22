@@ -1,11 +1,30 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
 const projects = Array.from({ length: 6 }, (_, i) => i + 1)
 
 export default function ProjectsSection() {
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(Array.from(gridRef.current!.children), {
+      opacity: 0,
+      scale: 0.95,
+      stagger: 0.12,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: gridRef.current,
+        start: 'top 85%',
+        end: 'top 20%',
+        scrub: 1,
+      },
+    })
+  }, { scope: gridRef })
+
   return (
     <section className="bg-charcoal py-24 px-6 md:px-16">
       <div className="max-w-5xl mx-auto">
@@ -15,18 +34,11 @@ export default function ProjectsSection() {
           </h2>
         </AnimatedHeading>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {projects.map((id, i) => (
-            <motion.div
-              key={id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="aspect-square bg-charcoal-light overflow-hidden group cursor-pointer"
-            >
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {projects.map((id) => (
+            <div key={id} className="aspect-square bg-charcoal-light overflow-hidden group cursor-pointer">
               <div className="w-full h-full bg-white/5 group-hover:bg-white/10 transition-colors duration-300" />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

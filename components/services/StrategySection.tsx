@@ -1,6 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
 const subServices = [
@@ -23,6 +25,23 @@ const subServices = [
 ]
 
 export default function StrategySection() {
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(Array.from(gridRef.current!.children), {
+      opacity: 0,
+      y: 25,
+      stagger: 0.15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: gridRef.current,
+        start: 'top 85%',
+        end: 'top 20%',
+        scrub: 1,
+      },
+    })
+  }, { scope: gridRef })
+
   return (
     <section className="bg-cream-dark py-20 px-6 md:px-16">
       <div className="max-w-5xl mx-auto">
@@ -34,18 +53,12 @@ export default function StrategySection() {
           <div className="w-8 h-px bg-primary mt-3" />
         </AnimatedHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
-          {subServices.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+          {subServices.map((service) => (
+            <div key={service.title}>
               <h3 className="font-body text-sm font-semibold text-charcoal mb-2 tracking-wide">{service.title}</h3>
               <p className="font-body text-sm text-charcoal-light leading-relaxed">{service.description}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
