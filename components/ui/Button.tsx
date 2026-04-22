@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
 }
 
 export default function Button({ href, onClick, variant = 'primary', children, className = '' }: ButtonProps) {
-  const base = `inline-flex items-center justify-center px-7 py-3 text-xs font-body font-semibold tracking-widest uppercase transition-all duration-300 ${variants[variant]} ${className}`
+  const base = `inline-flex items-center justify-center px-7 py-3 text-sm font-body font-medium tracking-wide transition-all duration-300 ${variants[variant]} ${className}`
 
   if (href) return <Link href={href} className={base}>{children}</Link>
   return <button onClick={onClick} className={base}>{children}</button>
