@@ -7,57 +7,58 @@ const pillars = [
   {
     title: 'Élégance',
     subtitle: 'Intemporelle',
-    description: 'Chaque création reflète une esthétique soignée qui transcende les tendances et positionne votre marque dans la durée.',
+    description: 'Une esthétique raffinée qui traverse les époques sans perdre de sa superbe. Nous ne suivons pas les tendances, nous les créons pour privilégier le durable.',
   },
   {
     title: 'Créativité',
     subtitle: 'Audacieuse',
-    description: "Nous concevons des concepts originaux et des campagnes mémorables qui captent l'attention et suscitent l'émotion.",
+    description: "Repousser les frontières du conventionnel pour capter l'attention. Chaque projet est une toile vierge où l'imagination prend le pouvoir.",
   },
   {
     title: 'Impact',
     subtitle: 'Mesurable',
-    description: 'Nos stratégies sont ancrées dans la data. Chaque décision vise des résultats concrets et un ROI démontrable.',
+    description: "Des stratégies conçues non seulement pour plaire à l'œil, mais pour générer une croissance tangible, mesurable et durable pour votre entreprise.",
   },
 ]
 
 export default function CrossroadsSection() {
   return (
-    <section className="bg-charcoal text-white min-h-[75vh] flex">
-      {/* Left: editorial image */}
+    <section className="flex min-h-[80vh]">
+      {/* Left: editorial photo */}
       <div
         className="hidden md:block w-1/2 bg-cover bg-center bg-charcoal-light"
         style={{ backgroundImage: 'url(/images/crossroads-editorial.jpg)' }}
       />
 
-      {/* Right: text content */}
-      <div className="w-full md:w-1/2 flex items-center py-24 px-8 md:px-16">
-        <div className="max-w-lg">
-          <AnimatedHeading className="mb-16">
-            <p className="font-headline text-xs tracking-widest uppercase text-white/40 mb-4">
+      {/* Right: burgundy background */}
+      <div className="w-full md:w-1/2 bg-primary text-white flex items-center py-16 px-10 md:px-16">
+        <div className="max-w-lg w-full">
+          <AnimatedHeading className="mb-8">
+            <p className="font-body text-xs tracking-widest text-white/50 uppercase mb-4">
               Notre Philosophie
             </p>
-            <h2 className="font-headline text-3xl md:text-4xl font-bold uppercase tracking-wider leading-snug">
-              AU CROISEMENT DE L&apos;ESTHÉTIQUE
-              <br />ET DE LA PERFORMANCE
+            <h2 className="font-headline text-3xl md:text-4xl font-bold uppercase leading-tight">
+              AU CROISEMENT DE L&apos;ESTHÉTIQUE ET DE LA PERFORMANCE
             </h2>
+            <div className="w-12 h-px bg-white/40 mt-6" />
           </AnimatedHeading>
 
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-8">
             {pillars.map((pillar, i) => (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
+                transition={{ duration: 0.55, delay: i * 0.12 }}
               >
-                <p className="font-headline text-sm tracking-widest text-white/30 uppercase mb-1">
-                  {pillar.title}
+                <p className="font-headline text-lg mb-2">
+                  <span className="font-bold">{pillar.title} </span>
+                  <span className="italic font-normal">{pillar.subtitle}</span>
                 </p>
-                <h3 className="font-headline text-xl italic text-white mb-3">{pillar.subtitle}</h3>
-                <div className="w-8 h-px bg-primary mb-3" />
-                <p className="font-body text-sm text-white/60 leading-relaxed">{pillar.description}</p>
+                <p className="font-body text-sm text-white/70 leading-relaxed">
+                  {pillar.description}
+                </p>
               </motion.div>
             ))}
           </div>
