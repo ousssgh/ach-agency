@@ -39,8 +39,8 @@ export default function ExpertisesSection() {
               transition={{ duration: 0.55, delay: i * 0.12 }}
               className="group"
             >
-              <div className="w-full aspect-[4/3] bg-cream-dark mb-6 overflow-hidden">
-                <div className="w-full h-full bg-charcoal/10 group-hover:scale-105 transition-transform duration-500" />
+              <div className="w-full aspect-[4/3] bg-charcoal/20 mb-6 overflow-hidden">
+                <div className="w-full h-full bg-charcoal/15 group-hover:bg-charcoal/25 transition-colors duration-500" />
               </div>
               <h3 className="font-headline text-lg font-bold text-charcoal mb-3">{item.title}</h3>
               <p className="font-body text-sm text-charcoal-light leading-relaxed">{item.description}</p>
