@@ -1,6 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from '@/lib/gsap'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
 const reasons = [
@@ -19,6 +21,23 @@ const reasons = [
 ]
 
 export default function WhyACHSection() {
+  const reasonsRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    gsap.from(Array.from(reasonsRef.current!.children), {
+      opacity: 0,
+      y: 20,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: reasonsRef.current,
+        start: 'top 90%',
+        toggleActions: 'play none none none',
+      },
+    })
+  }, { scope: reasonsRef })
+
   return (
     <section className="bg-section-dark text-white py-16 px-6 md:px-16 rounded-t-3xl -mt-6 relative z-10">
       <div className="max-w-4xl mx-auto">
@@ -29,21 +48,15 @@ export default function WhyACHSection() {
           </h2>
         </AnimatedHeading>
 
-        <div className="flex flex-col">
+        <div ref={reasonsRef} className="flex flex-col">
           {reasons.map((reason, i) => (
-            <motion.div
-              key={reason.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
+            <div key={reason.label}>
               {i > 0 && <div className="w-full h-px bg-white/10 my-8" />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <p className="font-headline text-lg text-white/90">{reason.label}</p>
                 <p className="font-body text-sm text-white/55 leading-relaxed">{reason.description}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
           <div className="w-full h-px bg-white/10 mt-8" />
         </div>
