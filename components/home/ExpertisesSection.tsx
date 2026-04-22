@@ -6,30 +6,32 @@ import AnimatedHeading from '@/components/ui/AnimatedHeading'
 const expertises = [
   {
     title: 'Stratégie & Conseil',
-    description: "Analyse approfondie de votre marché, définition de vos objectifs et élaboration d'une feuille de route stratégique sur mesure.",
+    description: 'Une vision claire et différenciante pour guider votre marque vers une croissance durable et cohérente.',
+    img: '/images/expertise-strategie.jpg',
   },
   {
     title: 'Branding & Identité Visuelle',
-    description: 'Création ou refonte de votre identité de marque : logo, charte graphique, guidelines — une image cohérente et mémorable.',
+    description: "Des identités fortes et intemporelles qui traduisent l'essence de votre marque avec élégance.",
+    img: '/images/expertise-branding.jpg',
   },
   {
     title: 'Digital Marketing',
-    description: 'SEO, social media, campagnes publicitaires et content marketing pour maximiser votre visibilité et générer des leads qualifiés.',
+    description: 'Des stratégies digitales pour accroître votre visibilité et convertir votre audience avec précision.',
+    img: '/images/expertise-digital.jpg',
   },
 ]
 
 export default function ExpertisesSection() {
   return (
-    <section className="bg-cream py-24 px-6 md:px-16">
-      <div className="max-w-5xl mx-auto">
-        <AnimatedHeading className="mb-16">
+    <section className="bg-cream py-20 px-6 md:px-16">
+      <div className="max-w-6xl mx-auto">
+        <AnimatedHeading className="mb-10">
           <h2 className="font-headline text-3xl md:text-4xl font-bold uppercase tracking-wider text-charcoal">
             NOS EXPERTISES
           </h2>
-          <div className="w-12 h-px bg-primary mt-4" />
         </AnimatedHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {expertises.map((item, i) => (
             <motion.div
               key={item.title}
@@ -37,12 +39,13 @@ export default function ExpertisesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: i * 0.12 }}
-              className="group"
             >
-              <div className="w-full aspect-[4/3] bg-charcoal/20 mb-6 overflow-hidden">
-                <div className="w-full h-full bg-charcoal/15 group-hover:bg-charcoal/25 transition-colors duration-500" />
-              </div>
-              <h3 className="font-headline text-lg font-bold text-charcoal mb-3">{item.title}</h3>
+              {/* Full-bleed photo — no padding */}
+              <div
+                className="w-full aspect-[4/3] bg-charcoal/20 bg-cover bg-center mb-4"
+                style={{ backgroundImage: `url(${item.img})` }}
+              />
+              <h3 className="font-headline text-lg font-bold text-charcoal mb-2">{item.title}</h3>
               <p className="font-body text-sm text-charcoal-light leading-relaxed">{item.description}</p>
             </motion.div>
           ))}

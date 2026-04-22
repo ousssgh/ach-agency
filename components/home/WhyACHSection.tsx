@@ -2,51 +2,50 @@
 
 import { motion } from 'framer-motion'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
-import Button from '@/components/ui/Button'
 
 const reasons = [
   {
-    label: 'Approche 360° personnalisée',
-    description: "Stratégie complète, de l'identité à la performance digitale, pensée pour votre marque.",
+    label: 'Approche 100 % personnalisée',
+    description: 'Nous ne livrons rien de moins que la perfection. Chaque pixel, chaque mot est pensé pour garantir une qualité irréprochable.',
   },
   {
-    label: 'Créativité & performance',
-    description: "Des idées audacieuses ancrées dans la data — esthétique et résultats, jamais l'un sans l'autre.",
+    label: 'Créativité et performance',
+    description: "Nous anticipons les codes du luxe de demain pour vous donner une longueur d'avance sur vos concurrents.",
   },
   {
-    label: 'Accompagnement sur mesure',
-    description: "Une équipe dédiée, réactive, qui s'implique comme si votre succès était le nôtre.",
+    label: 'Accompagnement Sur-Mesure',
+    description: 'Une équipe dédiée, disponible et réactive, qui considère votre succès comme le sien.',
   },
 ]
 
 export default function WhyACHSection() {
   return (
-    <section className="bg-cream py-24 px-6 md:px-16">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <AnimatedHeading>
-          <p className="font-headline italic text-primary text-lg mb-2">Pourquoi choisir</p>
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-charcoal uppercase tracking-wider mb-8">
-            ACH AGENCY
+    <section className="bg-charcoal text-white py-16 px-6 md:px-16 rounded-t-3xl -mt-6 relative z-10">
+      <div className="max-w-4xl mx-auto">
+        <AnimatedHeading className="text-center mb-14">
+          <h2 className="font-headline text-2xl md:text-3xl">
+            <span className="italic font-normal">Pourquoi choisir </span>
+            <span className="font-bold uppercase tracking-wider">ACH AGENCY</span>
           </h2>
-          <Button href="/contact">Démarrer un projet</Button>
         </AnimatedHeading>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col">
           {reasons.map((reason, i) => (
             <motion.div
               key={reason.label}
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.55, delay: i * 0.12 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <p className="font-body text-xs tracking-widest uppercase font-semibold text-primary mb-2">
-                {reason.label}
-              </p>
-              <p className="font-body text-sm text-charcoal-light leading-relaxed">{reason.description}</p>
-              <div className="w-full h-px bg-charcoal/10 mt-6" />
+              {i > 0 && <div className="w-full h-px bg-white/10 my-8" />}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <p className="font-headline text-lg text-white/90">{reason.label}</p>
+                <p className="font-body text-sm text-white/55 leading-relaxed">{reason.description}</p>
+              </div>
             </motion.div>
           ))}
+          <div className="w-full h-px bg-white/10 mt-8" />
         </div>
       </div>
     </section>
