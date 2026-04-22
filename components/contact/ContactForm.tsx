@@ -5,26 +5,28 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { contactSchema, type ContactFormData } from '@/lib/validations/contact'
 import { submitContact } from '@/app/actions/contact'
+import FormField, { inputClass, selectOptions } from './FormField'
 
-const selectOptions = {
-  comment: ['Réseaux sociaux', 'Bouche à oreille', 'Google', 'Autre'],
-  typeEtablissement: ['Startup', 'PME', 'Grande entreprise', 'Association', 'Autre'],
-  prestations: ['Stratégie Marketing', 'Branding & Identité', 'Digital Marketing', 'Accompagnement Global'],
-  budget: ['< 1 000€', '1 000€ – 5 000€', '5 000€ – 15 000€', '> 15 000€'],
+function SelectField({ label, name, options, register, error }: {
+  label: string
+  name: keyof typeof selectOptions
+  options: string[]
+  register: ReturnType<typeof useForm<ContactFormData>>['register']
+  error?: string
+}) {
+  return (
+    <FormField label={label} error={error}>
+      <select {...register(name)} className={inputClass}>
+        <option value="">Sélectionner</option>
+        {options.map(o => <option key={o} value={o}>{o}</option>)}
+      </select>
+    </FormField>
+  )
 }
-
-const inputClass =
-  'w-full bg-transparent border-b border-charcoal/20 py-3 text-sm font-body text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-primary transition-colors'
-const labelClass =
-  'block text-xs font-body font-semibold tracking-widest uppercase text-charcoal/50 mb-1'
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormData>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   })
 
@@ -37,9 +39,7 @@ export default function ContactForm() {
     return (
       <div className="text-center py-16">
         <p className="font-headline text-2xl text-charcoal mb-3">Merci pour votre message !</p>
-        <p className="font-body text-sm text-charcoal-light">
-          Nous vous recontacterons dans les 24h.
-        </p>
+        <p className="font-body text-sm text-charcoal-light">Nous vous recontacterons dans les 24h.</p>
       </div>
     )
   }
@@ -47,115 +47,36 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <label className={labelClass}>Nom &amp; Prénom</label>
-          <input
-            {...register('nom')}
-            placeholder="Votre nom complet"
-            className={inputClass}
-          />
-          {errors.nom && (
-            <p className="text-red-600 text-xs mt-1">{errors.nom.message}</p>
-          )}
-        </div>
-        <div>
-          <label className={labelClass}>Téléphone</label>
-          <input
-            {...register('telephone')}
-            placeholder="+33 6 00 00 00 00"
-            className={inputClass}
-          />
-          {errors.telephone && (
-            <p className="text-red-600 text-xs mt-1">{errors.telephone.message}</p>
-          )}
-        </div>
+        <FormField label="Nom & Prénom" error={errors.nom?.message}>
+          <input {...register('nom')} placeholder="Votre nom complet" className={inputClass} />
+        </FormField>
+        <FormField label="Téléphone" error={errors.telephone?.message}>
+          <input {...register('telephone')} placeholder="+33 6 00 00 00 00" className={inputClass} />
+        </FormField>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <label className={labelClass}>Email</label>
-          <input
-            {...register('email')}
-            type="email"
-            placeholder="votre@email.com"
-            className={inputClass}
-          />
-          {errors.email && (
-            <p className="text-red-600 text-xs mt-1">{errors.email.message}</p>
-          )}
-        </div>
-        <div>
-          <label className={labelClass}>Comment nous avez-vous connu ?</label>
-          <select {...register('comment')} className={inputClass}>
-            <option value="">Sélectionner</option>
-            {selectOptions.comment.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FormField label="Email" error={errors.email?.message}>
+          <input {...register('email')} type="email" placeholder="votre@email.com" className={inputClass} />
+        </FormField>
+        <SelectField label="Comment nous avez-vous connu ?" name="comment" options={selectOptions.comment} register={register} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <label className={labelClass}>Type d&apos;établissement</label>
-          <select {...register('typeEtablissement')} className={inputClass}>
-            <option value="">Sélectionner</option>
-            {selectOptions.typeEtablissement.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className={labelClass}>Les prestations souhaitées *</label>
-          <select {...register('prestations')} className={inputClass}>
-            <option value="">Sélectionner</option>
-            {selectOptions.prestations.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-          {errors.prestations && (
-            <p className="text-red-600 text-xs mt-1">{errors.prestations.message}</p>
-          )}
-        </div>
+        <SelectField label="Type d'établissement" name="typeEtablissement" options={selectOptions.typeEtablissement} register={register} />
+        <SelectField label="Les prestations souhaitées *" name="prestations" options={selectOptions.prestations} register={register} error={errors.prestations?.message} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <label className={labelClass}>Budget</label>
-          <select {...register('budget')} className={inputClass}>
-            <option value="">Sélectionner</option>
-            {selectOptions.budget.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className={labelClass}>Vos attentes et objectifs</label>
-          <input
-            {...register('attentes')}
-            placeholder="Vos objectifs principaux..."
-            className={inputClass}
-          />
-        </div>
+        <SelectField label="Budget" name="budget" options={selectOptions.budget} register={register} />
+        <FormField label="Vos attentes et objectifs">
+          <input {...register('attentes')} placeholder="Vos objectifs principaux..." className={inputClass} />
+        </FormField>
       </div>
 
-      <div>
-        <label className={labelClass}>Messages</label>
-        <textarea
-          {...register('messages')}
-          rows={4}
-          placeholder="Dites-nous en plus sur votre projet..."
-          className={`${inputClass} resize-none`}
-        />
-      </div>
+      <FormField label="Messages">
+        <textarea {...register('messages')} rows={4} placeholder="Dites-nous en plus sur votre projet..." className={`${inputClass} resize-none`} />
+      </FormField>
 
       <button
         type="submit"
