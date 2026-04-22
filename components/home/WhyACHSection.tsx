@@ -20,12 +20,12 @@ const reasons = [
 
 export default function WhyACHSection() {
   return (
-    <section className="bg-charcoal text-white py-16 px-6 md:px-16 rounded-t-3xl -mt-6 relative z-10">
+    <section className="bg-section-dark text-white py-16 px-6 md:px-16 rounded-t-3xl -mt-6 relative z-10">
       <div className="max-w-4xl mx-auto">
         <AnimatedHeading className="text-center mb-14">
-          <h2 className="font-headline text-2xl md:text-3xl">
-            <span className="italic font-normal">Pourquoi choisir </span>
-            <span className="font-bold uppercase tracking-wider">ACH AGENCY</span>
+          <h2 className="text-2xl md:text-3xl">
+            <span className="font-italiana" style={{ fontSize: '32px', fontWeight: 400 }}>Pourquoi choisir </span>
+            <span className="font-poppins font-semibold uppercase tracking-wider" style={{ fontSize: '28px' }}>ACH AGENCY</span>
           </h2>
         </AnimatedHeading>
 

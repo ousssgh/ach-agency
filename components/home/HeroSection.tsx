@@ -42,12 +42,12 @@ export default function HeroSection() {
           transition={{ duration: 0.7 }}
           className="max-w-3xl mx-auto"
         >
-          <h1 className="font-headline text-4xl md:text-5xl leading-tight text-charcoal mb-6">
-            <span className="italic font-normal">L&apos;excellence </span>
-            <span className="font-bold uppercase">AU SERVICE</span>
+          <h1 className="leading-tight text-primary mb-6">
+            <span className="font-italiana" style={{ fontSize: '64px', fontWeight: 400, lineHeight: 1.1 }}>L&apos;excellence </span>
+            <span className="font-poppins font-semibold uppercase" style={{ fontSize: '45px', lineHeight: 1.1 }}>AU SERVICE</span>
             <br />
-            <span className="font-bold uppercase">DE VOTRE </span>
-            <span className="italic font-normal text-primary">image!</span>
+            <span className="font-poppins font-semibold uppercase" style={{ fontSize: '45px', lineHeight: 1.1 }}>DE VOTRE </span>
+            <span className="font-italiana" style={{ fontSize: '64px', fontWeight: 400, lineHeight: 1.1 }}>image!</span>
           </h1>
 
           <p className="font-body text-sm text-charcoal-light leading-relaxed max-w-xl mx-auto mb-10">

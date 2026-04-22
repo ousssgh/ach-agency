@@ -24,20 +24,20 @@ const pillars = [
 export default function CrossroadsSection() {
   return (
     <section className="flex min-h-[80vh]">
-      {/* Left: editorial photo */}
+      {/* Left: editorial photo — 1/3 viewport width */}
       <div
-        className="hidden md:block w-1/2 bg-cover bg-center bg-charcoal-light"
-        style={{ backgroundImage: 'url(/images/crossroads-editorial.jpg)' }}
+        className="hidden md:block bg-cover bg-center bg-charcoal-light"
+        style={{ backgroundImage: 'url(/images/crossroads-editorial.jpg)', width: '33.333vw', flexShrink: 0 }}
       />
 
-      {/* Right: burgundy background */}
-      <div className="w-full md:w-1/2 bg-primary text-white flex items-center py-16 px-10 md:px-16">
+      {/* Right: burgundy background — remaining 2/3 */}
+      <div className="w-full md:flex-1 bg-primary text-white flex items-center py-16 px-10 md:px-16">
         <div className="max-w-lg w-full">
           <AnimatedHeading className="mb-8">
-            <p className="font-body text-xs tracking-widest text-white/50 uppercase mb-4">
+            <p className="font-poppins text-xs tracking-widest text-white/50 uppercase mb-4">
               Notre Philosophie
             </p>
-            <h2 className="font-headline text-3xl md:text-4xl font-bold uppercase leading-tight">
+            <h2 className="font-poppins font-semibold uppercase leading-tight" style={{ fontSize: '32px' }}>
               AU CROISEMENT DE L&apos;ESTHÉTIQUE ET DE LA PERFORMANCE
             </h2>
             <div className="w-12 h-px bg-white/40 mt-6" />
@@ -52,9 +52,9 @@ export default function CrossroadsSection() {
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.55, delay: i * 0.12 }}
               >
-                <p className="font-headline text-lg mb-2">
-                  <span className="font-bold">{pillar.title} </span>
-                  <span className="italic font-normal">{pillar.subtitle}</span>
+                <p className="mb-2">
+                  <span className="font-poppins font-semibold text-lg">{pillar.title} </span>
+                  <span className="font-italiana text-2xl" style={{ fontWeight: 400 }}>{pillar.subtitle}</span>
                 </p>
                 <p className="font-body text-sm text-white/70 leading-relaxed">
                   {pillar.description}
