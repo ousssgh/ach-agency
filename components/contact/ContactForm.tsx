@@ -50,14 +50,14 @@ export default function ContactForm() {
         <FormField label="Nom & Prénom" error={errors.nom?.message}>
           <input {...register('nom')} placeholder="Votre nom complet" className={inputClass} />
         </FormField>
-        <FormField label="Téléphone" error={errors.telephone?.message}>
-          <input {...register('telephone')} placeholder="+33 6 00 00 00 00" className={inputClass} />
+        <FormField label="Email" error={errors.email?.message}>
+          <input {...register('email')} type="email" placeholder="votre@email.com" className={inputClass} />
         </FormField>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <FormField label="Email" error={errors.email?.message}>
-          <input {...register('email')} type="email" placeholder="votre@email.com" className={inputClass} />
+        <FormField label="Téléphone" error={errors.telephone?.message}>
+          <input {...register('telephone')} placeholder="+33 6 00 00 00 00" className={inputClass} />
         </FormField>
         <SelectField label="Comment nous avez-vous connu ?" name="comment" options={selectOptions.comment} register={register} />
       </div>
